@@ -29,7 +29,7 @@ jobs:
         uses: crate-ci/typos@83ad6785b516791a8063232fa0d4d45a9a58dabb # v1.54.0
         with:
           files: README.md xExtension-BrokenFeeds tests
-          extend_words: oder # German for "or"
+          config: .typos.toml
 
       - name: Check Markdown
         uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7 # v25.1.0
