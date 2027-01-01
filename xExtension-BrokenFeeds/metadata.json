@@ -1,0 +1,7 @@
+{
+	"name": "Broken Feeds",
+	"entrypoint": "BrokenFeeds",
+	"type": "user",
+	"version": "1.1.0",
+	"description": "Lists feeds with update errors, explains recorded failures and opens feed settings."
+}

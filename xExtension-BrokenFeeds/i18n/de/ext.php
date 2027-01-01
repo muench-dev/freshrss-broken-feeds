@@ -1,0 +1,36 @@
+<?php
+declare(strict_types=1);
+
+return [
+	'broken_feeds' => [
+		'auth' => 'Anmeldung erforderlich',
+		'blocked' => 'FreshRSS hat die Zieladresse blockiert',
+		'certificate' => 'Prüfung des TLS-Zertifikats fehlgeschlagen',
+		'connection' => 'Verbindung zum Server fehlgeschlagen',
+		'dns' => 'Hostname konnte nicht aufgelöst werden',
+		'empty' => 'Keine Feeds mit Aktualisierungsfehlern.',
+		'empty_response' => 'Der Server hat eine leere Antwort gesendet',
+		'forbidden' => 'Der Server hat den Zugriff verweigert',
+		'gone' => 'Der Feed wurde entfernt',
+		'invalid_feed' => 'Kein gültiger RSS- oder Atom-Feed gefunden',
+		'json' => 'JSON-Feed konnte nicht gelesen werden',
+		'last_failure' => 'Letzte fehlgeschlagene Aktualisierung',
+		'not_found' => 'Feed nicht gefunden',
+		'rate_limit' => 'Zu viele Anfragen',
+		'reason' => 'Fehlerursache',
+		'redirects' => 'Zu viele Weiterleitungen',
+		'retry' => 'Der Server hat um einen späteren Abruf gebeten',
+		'server' => 'Serverfehler',
+		'service' => 'Dienst nicht verfügbar',
+		'settings' => 'Feed-Einstellungen',
+		'status' => 'Unerwartete Serverantwort',
+		'text' => 'Text-Feed konnte nicht geladen werden',
+		'timeout' => 'Zeitüberschreitung bei der Anfrage',
+		'title' => 'Fehlerhafte Feeds',
+		'tls' => 'Sichere Verbindung konnte nicht hergestellt werden',
+		'unavailable' => 'Keine Details zu diesem Fehler verfügbar',
+		'unknown' => 'Unbekannt',
+		'xml' => 'Ungültiges XML im Feed',
+		'xpath' => 'Feed-Einträge konnten nicht mit XPath ausgelesen werden',
+	],
+];

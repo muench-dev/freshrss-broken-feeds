@@ -1,0 +1,48 @@
+<?php
+	declare(strict_types=1);
+	/** @var FreshRSS_View $this */
+	$this->partial('aside_configure');
+?>
+<main class="post">
+	<h1><?= _t('ext.broken_feeds.title') ?> (<?= count($this->feeds) ?>)</h1>
+	<?php if (empty($this->feeds)) { ?>
+		<p class="alert alert-success"><?= _t('ext.broken_feeds.empty') ?></p>
+	<?php } else { ?>
+		<?php $reasons = BrokenFeedsFailureReasons::forFeeds($this->feeds); ?>
+		<div class="table-wrapper scrollbar-thin">
+			<table>
+				<thead>
+					<tr>
+						<th scope="col"><?= _t('admin.stats.feed') ?> / <?= _t('ext.broken_feeds.reason') ?></th>
+						<th scope="col"><?= _t('admin.stats.category') ?></th>
+						<th scope="col"><?= _t('ext.broken_feeds.last_failure') ?></th>
+						<th scope="col"><?= _t('ext.broken_feeds.settings') ?></th>
+					</tr>
+				</thead>
+				<tbody>
+				<?php foreach ($this->feeds as $feed) {
+					$settingsUrl = _url('subscription', 'feed', 'id', $feed->id(), 'from', 'brokenFeeds');
+				?>
+					<tr>
+						<td>
+							<a href="<?= $settingsUrl ?>"><?= htmlspecialchars($feed->name(), ENT_NOQUOTES, 'UTF-8', false) ?></a>
+							<div><?= $reasons[$feed->id()] ?? _t('ext.broken_feeds.unavailable') ?></div>
+						</td>
+						<td><?= htmlspecialchars($feed->category()?->name() ?? '', ENT_NOQUOTES, 'UTF-8', false) ?></td>
+						<td>
+							<?php if ($feed->lastError() > 1) { ?>
+								<time datetime="<?= timestampToMachineDate($feed->lastError()) ?>"><?= timestamptodate($feed->lastError()) ?></time>
+							<?php } else { ?>
+								<?= _t('ext.broken_feeds.unknown') ?>
+							<?php } ?>
+						</td>
+						<td>
+							<a class="btn btn-icon-text" href="<?= $settingsUrl ?>"><?= _i('configure') ?> <?= _t('ext.broken_feeds.settings') ?></a>
+						</td>
+					</tr>
+				<?php } ?>
+				</tbody>
+			</table>
+		</div>
+	<?php } ?>
+</main>

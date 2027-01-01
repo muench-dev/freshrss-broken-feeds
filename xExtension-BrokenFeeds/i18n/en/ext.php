@@ -1,0 +1,36 @@
+<?php
+declare(strict_types=1);
+
+return [
+	'broken_feeds' => [
+		'auth' => 'Authentication required',
+		'blocked' => 'FreshRSS blocked the destination address',
+		'certificate' => 'TLS certificate verification failed',
+		'connection' => 'Could not connect to the server',
+		'dns' => 'Could not resolve the host name',
+		'empty' => 'No feeds have update errors.',
+		'empty_response' => 'The server returned an empty response',
+		'forbidden' => 'The server denied access',
+		'gone' => 'The feed has been removed',
+		'invalid_feed' => 'No valid RSS or Atom feed found',
+		'json' => 'Could not read the JSON feed',
+		'last_failure' => 'Last failed update',
+		'not_found' => 'Feed not found',
+		'rate_limit' => 'Too many requests',
+		'reason' => 'Failure reason',
+		'redirects' => 'Too many redirects',
+		'retry' => 'The server asked FreshRSS to retry later',
+		'server' => 'Server error',
+		'service' => 'Service unavailable',
+		'settings' => 'Feed settings',
+		'status' => 'Unexpected server response',
+		'text' => 'Could not load the text feed',
+		'timeout' => 'The request timed out',
+		'title' => 'Broken feeds',
+		'tls' => 'Could not establish a secure connection',
+		'unavailable' => 'No details available for this failure',
+		'unknown' => 'Unknown',
+		'xml' => 'Invalid XML in the feed',
+		'xpath' => 'Could not extract feed items with XPath',
+	],
+];

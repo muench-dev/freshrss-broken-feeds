@@ -1,0 +1,19 @@
+<?php
+	declare(strict_types=1);
+	/** @var FreshRSS_View $this */
+	$this->partial('aside_subscription');
+?>
+<main>
+	<div class="post">
+		<a href="<?= _url('brokenFeeds', 'index') ?>">← <?= _t('ext.broken_feeds.title') ?></a>
+		<?php if ($this->feed !== null && $this->feed->inError()) {
+			$reasons = BrokenFeedsFailureReasons::forFeeds([$this->feed]);
+		?>
+			<p class="alert alert-warn">
+				<strong><?= _t('ext.broken_feeds.reason') ?>:</strong>
+				<?= $reasons[$this->feed->id()] ?? _t('ext.broken_feeds.unavailable') ?>
+			</p>
+		<?php } ?>
+	</div>
+	<?php $this->renderHelper('feed/update'); ?>
+</main>
